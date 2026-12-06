@@ -1,0 +1,44 @@
+{"question": "What ROC-AUC did the churn model get on the test set?", "doc": "customer-churn-prediction-api", "answer_contains": "0.844"}
+{"question": "How much money does targeting retention offers save?", "doc": "customer-churn-prediction-api", "answer_contains": "15,900"}
+{"question": "Which model was chosen for churn prediction?", "doc": "customer-churn-prediction-api", "answer_contains": "XGBoost"}
+{"question": "What contract type is the strongest sign a customer will churn?", "doc": "customer-churn-prediction-api", "answer_contains": "onth-to-month"}
+{"question": "How were the blank TotalCharges values handled?", "doc": "customer-churn-prediction-api", "answer_contains": "0"}
+{"question": "What endpoints does the churn API have?", "doc": "customer-churn-prediction-api", "answer_contains": "/predict"}
+{"question": "How many order lines are in the Superstore data?", "doc": "sales-performance-dashboard", "answer_contains": "9,994"}
+{"question": "At what discount level do sales start losing money?", "doc": "sales-performance-dashboard", "answer_contains": "%"}
+{"question": "Which region returns the most orders?", "doc": "sales-performance-dashboard", "answer_contains": "West"}
+{"question": "Which sub-categories lose money?", "doc": "sales-performance-dashboard", "answer_contains": "Tables"}
+{"question": "Which states have the biggest losses?", "doc": "sales-performance-dashboard", "answer_contains": "Texas"}
+{"question": "Which forecasting model had the lowest error?", "doc": "sales-demand-forecasting", "answer_contains": "Holt-Winters"}
+{"question": "What is the sales forecast for 2019?", "doc": "sales-demand-forecasting", "answer_contains": "873"}
+{"question": "How did SARIMA perform compared with the baseline?", "doc": "sales-demand-forecasting", "answer_contains": "SARIMA"}
+{"question": "Which months bring in most of the annual sales?", "doc": "sales-demand-forecasting", "answer_contains": "December"}
+{"question": "Why do employees leave the company?", "doc": "hr-attrition-analytics", "answer_contains": "vertime"}
+{"question": "Which job roles have the highest attrition?", "doc": "hr-attrition-analytics", "answer_contains": "Sales Representatives"}
+{"question": "Which personal characteristics were excluded from the attrition model?", "doc": "hr-attrition-analytics", "answer_contains": "gender"}
+{"question": "How many employees are in the HR dataset?", "doc": "hr-attrition-analytics", "answer_contains": "1,470"}
+{"question": "What speed-up did Numba give over plain Python?", "doc": "parallel-integration-hpc", "answer_contains": "101"}
+{"question": "What supercomputer was used in the MSc coursework?", "doc": "parallel-integration-hpc", "answer_contains": "ARCHER2"}
+{"question": "What integral is computed in the HPC project?", "doc": "parallel-integration-hpc", "answer_contains": "4 / (1 + x"}
+{"question": "How many trapezoids or rectangles were used?", "doc": "parallel-integration-hpc", "answer_contains": "4,096,000"}
+{"question": "Where did Temitope do his master's degree?", "doc": "about-temitope", "answer_contains": "Manchester Metropolitan"}
+{"question": "What was his undergraduate degree in?", "doc": "about-temitope", "answer_contains": "Industrial Chemistry"}
+{"question": "What is Temitope's current role?", "doc": "about-temitope", "answer_contains": "Lead Digital Consultant"}
+{"question": "What MLOps tools is he learning?", "doc": "about-temitope", "answer_contains": "MLflow"}
+{"question": "How can I contact Temitope?", "doc": "about-temitope", "answer_contains": "linkedin"}
+{"question": "What did he achieve at GSM Automotive?", "doc": "experience", "answer_contains": "30%"}
+{"question": "What did the British Airways Forage simulation involve?", "doc": "experience", "answer_contains": "Random Forest"}
+{"question": "What revenue increase did his work at Stellar Beverages inform?", "doc": "experience", "answer_contains": "65%"}
+{"question": "Which certifications is he working on?", "doc": "experience", "answer_contains": "Azure Synapse"}
+{"question": "What did the proxy model project find?", "doc": "earlier-projects", "answer_contains": "88%"}
+{"question": "What does the African food app do?", "doc": "earlier-projects", "answer_contains": "recommend"}
+{"question": "What was tested in the bike-hire study?", "doc": "earlier-projects", "answer_contains": "autumn"}
+{"question": "How was the AutoTrader data cleaned?", "doc": "earlier-projects", "answer_contains": "IQR"}
+{"question": "What is the capital of France?", "doc": null, "answer_contains": null}
+{"question": "Does he have Kubernetes experience?", "doc": null, "answer_contains": null}
+{"question": "What is his salary expectation?", "doc": null, "answer_contains": null}
+{"question": "Has he worked at Google?", "doc": null, "answer_contains": null}
+{"question": "What is his favourite programming language?", "doc": null, "answer_contains": null}
+{"question": "Did he win any hackathons?", "doc": null, "answer_contains": null}
+{"question": "What deep learning frameworks like PyTorch does he use?", "doc": null, "answer_contains": null}
+{"question": "What is his home address?", "doc": null, "answer_contains": null}

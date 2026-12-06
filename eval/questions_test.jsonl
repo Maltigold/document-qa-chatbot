@@ -1,0 +1,25 @@
+{"question": "What precision did the churn model achieve for flagged customers?", "doc": "customer-churn-prediction-api", "answer_contains": "53%"}
+{"question": "What share of customers in the telecom dataset leave?", "doc": "customer-churn-prediction-api", "answer_contains": "1 in 4"}
+{"question": "What does a retention offer cost in the churn analysis?", "doc": "customer-churn-prediction-api", "answer_contains": "\u00a350"}
+{"question": "How much did profit grow between 2015 and 2018 in the Superstore data?", "doc": "sales-performance-dashboard", "answer_contains": "89%"}
+{"question": "What discount cap is recommended for the retailer?", "doc": "sales-performance-dashboard", "answer_contains": "20%"}
+{"question": "Which region stalled in 2018?", "doc": "sales-performance-dashboard", "answer_contains": "Central"}
+{"question": "How accurate were the quarterly forecasts?", "doc": "sales-demand-forecasting", "answer_contains": "12.7%"}
+{"question": "Did every forecasting model under-forecast?", "doc": "sales-demand-forecasting", "answer_contains": "under-forecast"}
+{"question": "What percentage of employees left in the IBM HR data?", "doc": "hr-attrition-analytics", "answer_contains": "16.1%"}
+{"question": "How does business travel affect attrition?", "doc": "hr-attrition-analytics", "answer_contains": "24.9%"}
+{"question": "What was the median income of leavers compared with stayers?", "doc": "hr-attrition-analytics", "answer_contains": "3.2k"}
+{"question": "How much extra speed did MPI on 4 processes add?", "doc": "parallel-integration-hpc", "answer_contains": "5.2"}
+{"question": "What laptop processor were the HPC benchmarks run on?", "doc": "parallel-integration-hpc", "answer_contains": "i5-12450H"}
+{"question": "Where did Temitope begin his career?", "doc": "about-temitope", "answer_contains": "Access Bank"}
+{"question": "What services does Maltigold Solutions offer?", "doc": "experience", "answer_contains": "website"}
+{"question": "What did he do at Superdrug?", "doc": "experience", "answer_contains": "dashboards"}
+{"question": "What accuracy did the Random Forest reach?", "doc": "experience", "answer_contains": "89%"}
+{"question": "What dataset was used for the proxy model project?", "doc": "earlier-projects", "answer_contains": "Ames"}
+{"question": "What data was used to study asthma deaths?", "doc": "earlier-projects", "answer_contains": "ONS"}
+{"question": "What framework is the food recommendation app built with?", "doc": "earlier-projects", "answer_contains": "Streamlit"}
+{"question": "What is his date of birth?", "doc": null, "answer_contains": null}
+{"question": "Does he speak French?", "doc": null, "answer_contains": null}
+{"question": "Which football team does he support?", "doc": null, "answer_contains": null}
+{"question": "Has he published any research papers?", "doc": null, "answer_contains": null}
+{"question": "How many years of Java experience does he have?", "doc": null, "answer_contains": null}

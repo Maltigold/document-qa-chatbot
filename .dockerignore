@@ -1,0 +1,8 @@
+.git
+docs
+eval
+reports
+results
+tests
+__pycache__
+.pytest_cache

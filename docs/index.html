@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Q&amp;A Chatbot | Temitope Abisola</title>
+<meta name="description" content="A retrieval-based chatbot that answers questions from documents and shows its sources. Ask about Temitope Abisola's work, or upload your own files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#070B16; --panel:#0E1528; --panel2:#131C35; --stroke:rgba(255,255,255,.09); --text:#EEF2FF; --muted:#9AA6C3; --blue:#4F6FFF; --cyan:#22D3EE; --amber:#F5B14C; --green:#34D399; }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px clamp(14px, 3vw, 32px) 40px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; }
+  h2 { margin: 0 0 10px; font-size: 1rem; }
+  .sub { color: var(--muted); margin-top: 4px; max-width: 70ch; }
+  a { color: var(--cyan); text-decoration: none; font-weight: 500; }
+  a:hover { text-decoration: underline; }
+  button, input, textarea { font: inherit; color: var(--text); }
+  button { cursor: pointer; background: transparent; border: 1px solid var(--stroke); border-radius: 10px; padding: 8px 12px; }
+  button:hover { border-color: var(--cyan); }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .card { background: var(--panel); border: 1px solid var(--stroke); border-radius: 16px; }
+
+  /* Chat */
+  .chat { display: flex; flex-direction: column; height: min(720px, calc(100vh - 140px)); min-height: 520px; }
+  .messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth; }
+  .msg { max-width: 88%; padding: 12px 15px; border-radius: 14px; white-space: pre-wrap; }
+  .msg.user { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.bot { align-self: flex-start; background: var(--panel2); border: 1px solid var(--stroke); border-bottom-left-radius: 4px; }
+  .msg.bot.miss { border-color: rgba(245,177,76,.35); }
+  .cites { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; white-space: normal; }
+  .cite { font-size: 12.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(34,211,238,.35); color: var(--cyan); background: rgba(34,211,238,.06); }
+  .cite:hover { background: rgba(34,211,238,.15); }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 6px; white-space: normal; }
+  .intro { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { font-size: 13px; border-radius: 999px; padding: 6px 12px; background: rgba(79,111,255,.1); border-color: rgba(79,111,255,.35); }
+  form.ask { display: flex; gap: 8px; padding: 14px; border-top: 1px solid var(--stroke); }
+  form.ask input { flex: 1; background: #0A1122; border: 1px solid var(--stroke); border-radius: 12px; padding: 12px 14px; }
+  form.ask button { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; padding: 0 18px; border-radius: 12px; }
+  form.ask button:hover { filter: brightness(1.1); }
+
+  /* Side panel */
+  .side { display: grid; gap: 16px; }
+  .side .card { padding: 16px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #0A1122; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
+  .tabs button { border: 0; border-radius: 9px; padding: 8px; color: var(--muted); }
+  .tabs button[aria-selected="true"] { background: var(--panel2); color: var(--text); box-shadow: inset 0 0 0 1px var(--stroke); }
+  .doclist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .doclist li { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.025); }
+  .doclist small { color: var(--muted); white-space: nowrap; }
+  .drop { border: 1.5px dashed rgba(255,255,255,.18); border-radius: 12px; padding: 18px; text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 10px; transition: border-color .15s, background .15s; }
+  .drop.over { border-color: var(--cyan); background: rgba(34,211,238,.06); }
+  .drop label { color: var(--cyan); cursor: pointer; font-weight: 500; }
+  textarea { width: 100%; min-height: 90px; resize: vertical; background: #0A1122; border: 1px solid var(--stroke); border-radius: 10px; padding: 10px; font-size: 13.5px; }
+  .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .status { font-size: 13px; color: var(--muted); margin-top: 8px; min-height: 1.2em; }
+  .src { border-radius: 12px; padding: 10px 12px; background: rgba(255,255,255,.025); border: 1px solid transparent; margin-bottom: 8px; transition: border-color .2s; }
+  .src.focus { border-color: var(--cyan); }
+  .src h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+  .src h3 span { color: var(--muted); font-weight: 400; }
+  .src p { margin: 0; font-size: 13px; color: #C9D2EC; white-space: pre-line; max-height: 9.5em; overflow: auto; }
+  mark { background: rgba(245,177,76,.25); color: #FFE3B3; border-radius: 3px; padding: 0 1px; }
+  .empty { color: var(--muted); font-size: 13.5px; }
+
+  /* How it works */
+  .how { margin-top: 16px; padding: 20px; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; padding-left: 38px; position: relative; color: #C9D2EC; font-size: 14px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(79,111,255,.18); color: #AFC0FF; font-weight: 600; font-size: 13px; }
+  .steps strong { display: block; color: var(--text); }
+  .scores { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+  .score { background: var(--panel2); border-radius: 12px; padding: 12px 14px; }
+  .score b { display: block; font-size: 1.5rem; letter-spacing: -.02em; }
+  .score span { font-size: 13px; color: var(--muted); }
+  .note { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+
+  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } .chat { height: 70vh; } .steps, .scores { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .messages { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Document Q&amp;A Chatbot</h1>
+      <div class="sub">Ask a question and the bot finds the passages that answer it, quotes them, and shows where they came from. It's loaded with my own project write-ups, or you can give it your own files. Everything runs in your browser.</div>
+    </div>
+    <a href="https://github.com/Maltigold/document-qa-chatbot">View the code on GitHub</a>
+  </header>
+
+  <div class="layout">
+    <section class="card chat" aria-label="Chat">
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="msg bot intro" id="intro">Hi! Ask me about Temitope's projects, experience or skills. For example:
+          <div class="chips" id="chips"></div>
+        </div>
+      </div>
+      <form class="ask" id="ask" autocomplete="off">
+        <label for="q" class="sr" style="position:absolute;left:-9999px">Your question</label>
+        <input id="q" placeholder="Ask a question about the documents" maxlength="300">
+        <button type="submit">Ask</button>
+      </form>
+    </section>
+
+    <aside class="side">
+      <section class="card" aria-labelledby="docs-h">
+        <h2 id="docs-h">Documents</h2>
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tab-built" aria-selected="true" aria-controls="pane-built">My portfolio</button>
+          <button role="tab" id="tab-own" aria-selected="false" aria-controls="pane-own">Your documents</button>
+        </div>
+        <div id="pane-built" role="tabpanel" aria-labelledby="tab-built">
+          <ul class="doclist" id="builtList"></ul>
+        </div>
+        <div id="pane-own" role="tabpanel" aria-labelledby="tab-own" hidden>
+          <div class="drop" id="drop">Drop .pdf, .txt or .md files here, or <label for="file">browse</label>
+            <input type="file" id="file" multiple accept=".pdf,.txt,.md,text/plain,application/pdf" style="display:none">
+          </div>
+          <textarea id="paste" placeholder="…or paste some text here"></textarea>
+          <div class="row">
+            <button type="button" id="addPaste">Add pasted text</button>
+            <button type="button" id="clearOwn">Clear</button>
+          </div>
+          <ul class="doclist" id="ownList" style="margin-top:10px"></ul>
+          <div class="status" id="status">Files stay on your device; nothing is uploaded.</div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="src-h">
+        <h2 id="src-h">Sources for the last answer</h2>
+        <div id="sources"><p class="empty">Ask a question to see which passages the answer came from.</p></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="card how" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <ol class="steps">
+      <li><strong>Split</strong>Each document is cut into passages along its headings, keeping whole sentences and bullet points together.</li>
+      <li><strong>Retrieve</strong>BM25 ranking scores every passage against the question, with light word stemming and a small synonym list ("master's" also matches "MSc").</li>
+      <li><strong>Answer or decline</strong>If the top passages cover enough of the question, the bot quotes the best sentences. If not, it says it couldn't find the answer, so it doesn't make things up.</li>
+    </ol>
+    <div class="scores">
+      <div class="score"><b>90%</b><span>of held-out questions answered correctly by the Python version (hybrid BM25 + LSA retrieval)</span></div>
+      <div class="score"><b>80%</b><span>answered correctly by this in-browser version (BM25 only)</span></div>
+      <div class="score"><b>100%</b><span>of held-out questions had the answer in the top 3 passages</span></div>
+    </div>
+    <p class="note">Tested on 20 answerable and 5 unanswerable questions that were written before the final tuning and never used to choose settings. It's a small test, so treat these as rough figures. The Python package also has a REST API and can pass the retrieved passages to an LLM to write a fuller answer. Full results are in the <a href="https://github.com/Maltigold/document-qa-chatbot#results">README</a>.</p>
+  </section>
+</div>
+
+<script type="module">
+import { makeEngine, NO_ANSWER } from "./docqa.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const NICE = {
+  "about-temitope": "About Temitope", "experience": "Experience & certifications", "earlier-projects": "Earlier projects",
+  "customer-churn-prediction-api": "Customer churn API", "sales-performance-dashboard": "Sales dashboard",
+  "sales-demand-forecasting": "Demand forecasting", "hr-attrition-analytics": "HR attrition", "parallel-integration-hpc": "Parallel computing (HPC)",
+};
+const SUGGESTIONS = ["What is Temitope's current role?", "Which forecasting model had the lowest error?", "Which region returns the most orders?", "What speed-up did Numba give?", "Where did he do his master's degree?"];
+
+const data = await fetch("corpus.json").then((r) => r.json());
+const factory = makeEngine(data.config);
+const builtDocs = data.documents;
+let ownDocs = [];
+let mode = "built";
+let engine = factory.build(builtDocs);
+
+function chunkCount(docs) {
+  const n = {};
+  for (const c of factory.build(docs).chunks) n[c.doc] = (n[c.doc] || 0) + 1;
+  return n;
+}
+function renderList(el, docs, removable) {
+  if (!docs.length) { el.innerHTML = ""; return; }
+  const n = chunkCount(docs);
+  el.innerHTML = docs.map((d, i) => `<li><span>${esc(NICE[d.name] || d.name)}</span><small>${n[d.name] || 0} passages</small></li>`).join("");
+}
+renderList($("builtList"), builtDocs);
+
+$("chips").innerHTML = SUGGESTIONS.map((s) => `<button type="button" class="chip">${esc(s)}</button>`).join("");
+$("chips").addEventListener("click", (e) => { if (e.target.matches(".chip")) { $("q").value = e.target.textContent; ask(); } });
+
+function setMode(m) {
+  mode = m;
+  $("tab-built").setAttribute("aria-selected", m === "built");
+  $("tab-own").setAttribute("aria-selected", m === "own");
+  $("pane-built").hidden = m !== "built";
+  $("pane-own").hidden = m !== "own";
+  rebuild();
+  $("intro").firstChild.textContent = m === "built"
+    ? "Hi! Ask me about Temitope's projects, experience or skills. For example:"
+    : (ownDocs.length ? "Ask me anything about your documents." : "Add a document on the right, then ask me about it.");
+  $("chips").hidden = m !== "built";
+}
+$("tab-built").onclick = () => setMode("built");
+$("tab-own").onclick = () => setMode("own");
+
+function rebuild() {
+  const docs = mode === "built" ? builtDocs : ownDocs;
+  engine = docs.length ? factory.build(docs) : null;
+}
+
+function highlight(text, question) {
+  const q = new Set(factory.tokenize(question));
+  return esc(text).replace(/[A-Za-z0-9][A-Za-z0-9'’.-]*/g, (w) => {
+    const t = factory.tokenize(w.replace(/[.-]+$/, ""));
+    return t.length && t.some((x) => q.has(x)) ? `<mark>${w}</mark>` : w;
+  });
+}
+function label(s) { return `${NICE[s.doc] || s.doc} › ${s.title.split(" › ").pop()}`; }
+
+function addMsg(cls, html) {
+  const div = document.createElement("div");
+  div.className = "msg " + cls;
+  div.innerHTML = html;
+  $("messages").appendChild(div);
+  $("messages").scrollTop = $("messages").scrollHeight;
+  return div;
+}
+
+function showSources(a) {
+  if (!a.sources.length) { $("sources").innerHTML = `<p class="empty">No passage matched this question.</p>`; return; }
+  $("sources").innerHTML = a.sources.map((s, i) =>
+    `<div class="src" id="src-${i}"><h3>${esc(NICE[s.doc] || s.doc)} <span>› ${esc(s.title.split(" › ").pop())}</span></h3><p>${highlight(s.text, a.question)}</p></div>`).join("");
+}
+
+function ask() {
+  const q = $("q").value.trim();
+  if (!q) return;
+  $("q").value = "";
+  addMsg("user", esc(q));
+  if (!engine) { addMsg("bot miss", "Add a document first (drop a file or paste some text on the right)."); return; }
+  const a = engine.ask(q);
+  showSources(a);
+  if (!a.answered) {
+    addMsg("bot miss", esc(NO_ANSWER) + `<div class="meta">Only ${Math.round(a.coverage * 100)}% of your question's key words were found in the closest passages.</div>`);
+    return;
+  }
+  const seen = new Set();
+  const cites = a.cited.map((i) => [a.sources[i], i]).filter(([s]) => { const k = label(s); if (seen.has(k)) return false; seen.add(k); return true; });
+  addMsg("bot", esc(a.answer) + `<div class="cites">${cites.map(([s, i]) => `<button type="button" class="cite" data-i="${i}">${esc(label(s))}</button>`).join("")}</div>`);
+}
+$("ask").addEventListener("submit", (e) => { e.preventDefault(); ask(); });
+$("messages").addEventListener("click", (e) => {
+  const b = e.target.closest(".cite");
+  if (!b) return;
+  const el = $("src-" + b.dataset.i);
+  if (!el) return;
+  document.querySelectorAll(".src.focus").forEach((x) => x.classList.remove("focus"));
+  el.classList.add("focus");
+  el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+});
+
+/* Your own documents */
+let pdfjs = null;
+async function loadPdfJs() {
+  if (pdfjs) return pdfjs;
+  await new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    s.onload = res; s.onerror = () => rej(new Error("Couldn't load the PDF reader"));
+    document.head.appendChild(s);
+  });
+  pdfjs = window.pdfjsLib;
+  pdfjs.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  return pdfjs;
+}
+async function readPdf(file) {
+  const lib = await loadPdfJs();
+  const pdf = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const pages = [];
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const content = await (await pdf.getPage(p)).getTextContent();
+    let line = "", out = [];
+    for (const it of content.items) { line += it.str; if (it.hasEOL) { out.push(line); line = ""; } else line += it.str && !it.str.endsWith(" ") ? " " : ""; }
+    out.push(line);
+    pages.push(`## Page ${p}\n` + out.join("\n"));
+  }
+  return pages.join("\n\n");
+}
+function addOwn(name, text) {
+  if (!text.trim()) { $("status").textContent = `${name} has no readable text (scanned PDFs need OCR first).`; return; }
+  let base = name.replace(/\.[^.]+$/, ""), n = base, i = 2;
+  while (ownDocs.some((d) => d.name === n)) n = `${base} (${i++})`;
+  ownDocs.push({ name: n, title: n, text });
+  renderList($("ownList"), ownDocs);
+  setMode("own");
+}
+async function handleFiles(files) {
+  for (const f of files) {
+    $("status").textContent = `Reading ${f.name}…`;
+    try {
+      const text = /\.pdf$/i.test(f.name) || f.type === "application/pdf" ? await readPdf(f) : await f.text();
+      addOwn(f.name, text);
+      $("status").textContent = `Added ${f.name}. Files stay on your device; nothing is uploaded.`;
+    } catch (err) {
+      $("status").textContent = `Couldn't read ${f.name}: ${err.message}`;
+    }
+  }
+}
+$("file").addEventListener("change", (e) => handleFiles(e.target.files));
+const drop = $("drop");
+["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => handleFiles(e.dataTransfer.files));
+$("addPaste").onclick = () => { const t = $("paste").value; if (t.trim()) { addOwn("Pasted text", t); $("paste").value = ""; } };
+$("clearOwn").onclick = () => { ownDocs = []; renderList($("ownList"), ownDocs); setMode("own"); $("status").textContent = "Cleared."; };
+</script>
+</body>
+</html>

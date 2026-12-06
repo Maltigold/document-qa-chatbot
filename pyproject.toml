@@ -1,0 +1,13 @@
+[project]
+name = "docqa"
+version = "1.0.0"
+description = "Retrieval-based question answering over your own documents, with sources"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scikit-learn>=1.4", "pypdf>=4.0", "httpx>=0.27"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
