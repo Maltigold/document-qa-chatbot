@@ -12,7 +12,7 @@ Built Power BI dashboards on ERP and production data and automated reporting wit
 
 Scraped and cleaned customer reviews and built a Random Forest model predicting customer purchase behaviour with 89% accuracy.
 
-## Customer Service Analyst, Superdrug (October 2023 to May 2024)
+## Customer Service Analyst, Superdrug (October 2023 to May 2025)
 
 Built KPI dashboards in Power BI, Tableau and SQL that improved response times by 30% and cut recurring complaints by 15%.
 
