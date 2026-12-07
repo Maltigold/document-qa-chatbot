@@ -37,8 +37,8 @@ Held-out test set:
 | Retriever | Passage with the answer ranked 1st (Hit@1) | In the top 3 (Hit@3) | MRR | Answer contains the right fact | Unanswerable questions correctly declined |
 |---|---|---|---|---|---|
 | BM25 | **75%** | 100% | **0.86** | 80% | 3 of 5 |
-| TF-IDF | 55% | 100% | 0.73 | 80% | 4 of 5 |
-| LSA (dense) | 55% | 95% | 0.73 | 80% | 4 of 5 |
+| TF-IDF | 55% | 100% | 0.74 | 85% | 4 of 5 |
+| LSA (dense) | 55% | 95% | 0.74 | 85% | 4 of 5 |
 | **Hybrid (BM25 + LSA)** | 65% | 100% | 0.82 | **90%** | **4 of 5** |
 
 Only 1 of the 20 answerable test questions was wrongly declined (5%), with every retriever.
@@ -48,7 +48,7 @@ Only 1 of the 20 answerable test questions was wrongly declined (5%), with every
 What I learned:
 
 * **Classic keyword search is hard to beat on small, focused documents.** BM25 put the right passage first most often. The hybrid retriever ranked slightly lower on Hit@1 but produced more correct answers, because its top three passages were more varied, which gives the answer step more good sentences to choose from.
-* **Ranking the right passage isn't the hard part. Choosing the sentence is.** The answer passage was in the top 3 for every test question, but only 80–90% of answers contained the fact. In one test failure the bot found the right section but quoted the dataset description instead of the attrition rate.
+* **Ranking the right passage isn't the hard part. Choosing the sentence is.** The answer passage was in the top 3 for every test question, but only 80–90% of answers contained the fact, depending on the retriever. In one test failure the bot found the right section but quoted the dataset description instead of the attrition rate.
 * **"I don't know" needs its own tuning.** The threshold chart below shows the trade-off on the development set: below 0.45 the bot starts answering questions it shouldn't, and above 0.55 it starts declining questions it could answer. 0.5 sits in the middle of the safe range.
 * **Off-topic questions that reuse the documents' vocabulary are the hardest to decline.** The one unanswerable test question the hybrid bot answered was "Which football team does he support?": "team" and "support" both appear in the documents, in a different sense.
 

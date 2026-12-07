@@ -30,7 +30,7 @@
 {"question": "What did the British Airways Forage simulation involve?", "doc": "experience", "answer_contains": "Random Forest"}
 {"question": "What revenue increase did his work at Stellar Beverages inform?", "doc": "experience", "answer_contains": "65%"}
 {"question": "Which certifications is he working on?", "doc": "experience", "answer_contains": "Azure Synapse"}
-{"question": "What did the proxy model project find?", "doc": "earlier-projects", "answer_contains": "88%"}
+{"question": "What did the proxy model project find?", "doc": "earlier-projects", "answer_contains": "0.91"}
 {"question": "What does the African food app do?", "doc": "earlier-projects", "answer_contains": "recommend"}
 {"question": "What was tested in the bike-hire study?", "doc": "earlier-projects", "answer_contains": "autumn"}
 {"question": "How was the AutoTrader data cleaned?", "doc": "earlier-projects", "answer_contains": "IQR"}
